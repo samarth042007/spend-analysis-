@@ -1,0 +1,435 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1">&lt;title&gt;Finance Universe AI&lt;/title&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script src="https://cdn.jsdelivr.net/npm/chart.js"&gt;&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&amp;display=swap');</p>
+<p class="p2"><br></p>
+<p class="p1">*{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin:0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-sizing:border-box;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">body{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family:'Inter',sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: radial-gradient(circle at top,#1b1b2f,#090910);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color:white;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>min-height:100vh;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.login{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:100vh;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items:center;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.card{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:rgba(255,255,255,0.05);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:18px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:320px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>backdrop-filter:blur(12px);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">input{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top:10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:#1f1f35;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color:white;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">button{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top:10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:linear-gradient(135deg,#6c5ce7,#a29bfe);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color:white;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight:bold;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition:0.2s;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">button:hover{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transform:scale(1.03);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.hidden{display:none;}</p>
+<p class="p2"><br></p>
+<p class="p1">.container{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:92%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>max-width:1200px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin:auto;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:30px 0;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.grid{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:grid;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>grid-template-columns:repeat(auto-fit,minmax(280px,1fr));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap:18px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.card-box{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:rgba(255,255,255,0.05);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:15px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:14px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">ul{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>list-style:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top:10px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">li{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content:space-between;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:6px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom:6px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:rgba(255,255,255,0.03);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:8px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.del{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color:#ff7675;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:18px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight:bold;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:auto;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin:0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:0;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.topbar{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content:space-between;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom:20px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.logout{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:auto;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:8px 14px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:rgba(255,118,117,0.15);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:1px solid #ff7675;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color:#ff7675;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:8px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">canvas{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top:25px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:rgba(255,255,255,0.04);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:10px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">#ai,#stats,#risk{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top:10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>line-height:1.6;</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- LOGIN --&gt;</p>
+<p class="p1">&lt;div id="loginScreen" class="login"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;💸 Finance Universe AI&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input id="name" placeholder="Enter your name"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button onclick="enter()"&gt;Enter&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- DASHBOARD --&gt;</p>
+<p class="p1">&lt;div id="dash" class="hidden"&gt;</p>
+<p class="p1">&lt;div class="container"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="topbar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h1 id="welcome"&gt;&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button class="logout" onclick="logout()"&gt;↩ Logout&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="grid"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="card-box"&gt;</p>
+<p class="p1">&lt;h3&gt;💰 Pocket Money&lt;/h3&gt;</p>
+<p class="p1">&lt;input id="pocket" type="number" placeholder="Enter amount"&gt;</p>
+<p class="p1">&lt;button onclick="setPocket()"&gt;Save&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="card-box"&gt;</p>
+<p class="p1">&lt;h3&gt;🍔 Food&lt;/h3&gt;</p>
+<p class="p1">&lt;input id="inpFood" type="number"&gt;</p>
+<p class="p1">&lt;button onclick="add('Food','inpFood')"&gt;Add&lt;/button&gt;</p>
+<p class="p1">&lt;ul id="Food"&gt;&lt;/ul&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="card-box"&gt;</p>
+<p class="p1">&lt;h3&gt;🚕 Transport&lt;/h3&gt;</p>
+<p class="p1">&lt;input id="inpTransport" type="number"&gt;</p>
+<p class="p1">&lt;button onclick="add('Transport','inpTransport')"&gt;Add&lt;/button&gt;</p>
+<p class="p1">&lt;ul id="Transport"&gt;&lt;/ul&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="card-box"&gt;</p>
+<p class="p1">&lt;h3&gt;🎬 Entertainment&lt;/h3&gt;</p>
+<p class="p1">&lt;input id="inpEntertainment" type="number"&gt;</p>
+<p class="p1">&lt;button onclick="add('Entertainment','inpEntertainment')"&gt;Add&lt;/button&gt;</p>
+<p class="p1">&lt;ul id="Entertainment"&gt;&lt;/ul&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="card-box"&gt;</p>
+<p class="p1">&lt;h3&gt;🛍️ Shopping&lt;/h3&gt;</p>
+<p class="p1">&lt;input id="inpShopping" type="number"&gt;</p>
+<p class="p1">&lt;button onclick="add('Shopping','inpShopping')"&gt;Add&lt;/button&gt;</p>
+<p class="p1">&lt;ul id="Shopping"&gt;&lt;/ul&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="card-box"&gt;</p>
+<p class="p1">&lt;h3&gt;📚 Essentials&lt;/h3&gt;</p>
+<p class="p1">&lt;input id="inpEssentials" type="number"&gt;</p>
+<p class="p1">&lt;button onclick="add('Essentials','inpEssentials')"&gt;Add&lt;/button&gt;</p>
+<p class="p1">&lt;ul id="Essentials"&gt;&lt;/ul&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="card-box"&gt;</p>
+<p class="p1">&lt;h3&gt;🧠 AI Insight&lt;/h3&gt;</p>
+<p class="p1">&lt;div id="ai"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="card-box"&gt;</p>
+<p class="p1">&lt;h3&gt;📊 Stats&lt;/h3&gt;</p>
+<p class="p1">&lt;div id="stats"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="card-box"&gt;</p>
+<p class="p1">&lt;h3&gt;🔮 Forecast&lt;/h3&gt;</p>
+<p class="p1">&lt;div id="risk"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;canvas id="chart"&gt;&lt;/canvas&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">let user;</p>
+<p class="p1">let chart;</p>
+<p class="p2"><br></p>
+<p class="p1">const categories=[</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"Food",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"Transport",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"Entertainment",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"Shopping",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"Essentials"</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">function getDB(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return JSON.parse(localStorage.getItem("finAI")) || {};</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function saveDB(db){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>localStorage.setItem("finAI",JSON.stringify(db));</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function enter(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let name=document.getElementById("name").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!name) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let db=getDB();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!db[name]){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>db[name]={pocket:0,expenses:[]};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>saveDB(db);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>user=name;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("loginScreen").classList.add("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("dash").classList.remove("hidden");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("welcome").innerText="Welcome "+name+" 🌌";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>render();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function setPocket(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let db=getDB();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>db[user].pocket=Number(document.getElementById("pocket").value||0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>saveDB(db);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>render();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function add(cat,id){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let db=getDB();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let val=Number(document.getElementById(id).value);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(isNaN(val)||val&lt;=0) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>db[user].expenses.push({</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cat,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>amt:val,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>time:Date.now()</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>saveDB(db);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById(id).value="";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>render();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function del(i){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let db=getDB();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>db[user].expenses.splice(i,1);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>saveDB(db);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>render();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function logout(){</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>user=null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("dash").classList.add("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("loginScreen").classList.remove("hidden");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("name").value="";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(chart){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>chart.destroy();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>chart=null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("pocket").value="";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>["inpFood","inpTransport","inpEntertainment","inpShopping","inpEssentials"]</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.forEach(id=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let el=document.getElementById(id);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(el) el.value="";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>categories.forEach(c=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById(c).innerHTML="";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("ai").innerHTML="";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("stats").innerHTML="";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("risk").innerHTML="";</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function render(){</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let db=getDB()[user];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let total=0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let catSum={};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>categories.forEach(c=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById(c).innerHTML="";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>db.expenses.forEach((e,i)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>total+=e.amt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>catSum[e.cat]=(catSum[e.cat]||0)+e.amt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let li=document.createElement("li");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>li.innerHTML=`₹${e.amt} &lt;button class="del" onclick="del(${i})"&gt;×&lt;/button&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById(e.cat).appendChild(li);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let pocket=db.pocket||0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let balance=pocket-total;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("stats").innerHTML=`</p>
+<p class="p1"><span class="Apple-converted-space">    </span>💰 Pocket: ₹${pocket}&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>💸 Spent: ₹${total}&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>💵 Left: ₹${balance}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let ai="🧠 Start adding expenses...";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(Object.keys(catSum).length&gt;0){</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let highest="";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let max=0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>for(let c in catSum){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(catSum[c]&gt;max){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>max=catSum[c];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>highest=c;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(highest==="Food") ai="🍔 Looks like someone is REALLY hungry 😭";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(highest==="Transport") ai="🚕 Try walking sometimes 😭";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(highest==="Entertainment") ai="🎬 Movie binge mode 😂";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(highest==="Shopping") ai="🛍️ CONTROL YOUR SHOPPING BRO 💳💀";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(highest==="Essentials") ai="📚 Responsible arc 😄";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("ai").innerHTML=ai;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let risk="Add expenses first...";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(db.expenses.length&gt;0){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>risk = balance&gt;500</p>
+<p class="p1"><span class="Apple-converted-space">    </span>? "😎 Chill bro you good"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>: "💀 Looks like someone's gonna be broke soon";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("risk").innerHTML=`</p>
+<p class="p1"><span class="Apple-converted-space">    </span>📊 Balance: ₹${balance}&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>⚠️ ${risk}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(chart) chart.destroy();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(Object.keys(catSum).length===0) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>chart=new Chart(document.getElementById("chart"),{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>type:"pie",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>data:{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>labels:Object.keys(catSum),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>datasets:[{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>data:Object.values(catSum)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
